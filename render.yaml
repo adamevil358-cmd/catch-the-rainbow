@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: catch-the-rainbow
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: "22" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: ADMIN_USERNAME, sync: false }
+      - { key: ADMIN_PASSWORD_HASH, sync: false }
+      - { key: B2_ENDPOINT, sync: false }
+      - { key: B2_REGION, sync: false }
+      - { key: B2_BUCKET, sync: false }
+      - { key: B2_KEY_ID, sync: false }
+      - { key: B2_APPLICATION_KEY, sync: false }
+      - { key: DEFAULT_ROOM_CAPACITY, value: "20" }
+      - { key: MAX_ROOM_CAPACITY, value: "100" }

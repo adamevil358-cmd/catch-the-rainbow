@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat room · Catch the Rainbow</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body class="room-page">
+  <header class="topbar">
+    <a class="brand" href="/">▚ Catch the Rainbow</a>
+    <button type="button" class="btn small" data-theme-toggle>Theme</button>
+  </header>
+  <main class="room">
+    <aside class="panel side">
+      <h1 id="room-name">Joining…</h1>
+      <p>You are <strong id="me">…</strong></p>
+      <button type="button" class="btn" id="copy">Copy Room Link</button>
+      <input id="link" class="link" readonly aria-label="Room link" hidden>
+      <details id="people" open>
+        <summary>In the room <span id="count"></span></summary>
+        <ul id="roster"></ul>
+      </details>
+      <p class="hint" id="hint"></p>
+      <button type="button" class="btn small" id="leave">Leave room</button>
+    </aside>
+    <section class="panel chat">
+      <ol id="messages" aria-live="polite"></ol>
+      <p id="status" class="status" role="status">Connecting…</p>
+      <form id="composer">
+        <label class="btn" for="file" title="Send an image or video">＋<span class="sr-only">Send an image or video</span></label>
+        <input id="file" type="file" class="sr-only" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm">
+        <textarea id="text" rows="1" maxlength="1000" placeholder="Say something…" aria-label="Message"></textarea>
+        <button class="btn primary" id="send" disabled>Send</button>
+      </form>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/room.js"></script>
+</body>
+</html>

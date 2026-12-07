@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catch the Rainbow</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">▚ Catch the Rainbow</a>
+    <button type="button" class="btn small" data-theme-toggle>Theme</button>
+  </header>
+  <main class="home">
+    <h1 class="title"><canvas id="title" aria-hidden="true"></canvas><span class="sr-only">Catch the Rainbow</span></h1>
+    <p class="tagline">Group chat where names trade places after every message.</p>
+    <canvas id="scene" class="pixel" width="192" height="88" role="img" aria-label="A pixel rainbow stretching between two clouds"></canvas>
+    <div class="cards">
+      <form id="create" class="panel">
+        <h2>Create a room</h2>
+        <label>Room name <input name="name" maxlength="40" placeholder="Rainbow Room"></label>
+        <label>Capacity <input name="capacity" type="number" min="2" max="100" value="20" required></label>
+        <button class="btn primary">Create room</button>
+      </form>
+      <form id="join" class="panel">
+        <h2>Join a room</h2>
+        <label>Room link or code <input name="link" required placeholder="Paste it here" autocomplete="off"></label>
+        <button class="btn primary">Join room</button>
+      </form>
+    </div>
+    <p id="status" class="status" role="alert"></p>
+  </main>
+  <script src="/js/pixel.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

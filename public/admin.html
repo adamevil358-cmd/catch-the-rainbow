@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Catch the Rainbow</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">▚ Catch the Rainbow</a>
+    <button type="button" class="btn small" data-theme-toggle>Theme</button>
+  </header>
+  <main class="admin">
+    <form id="login" class="panel narrow" hidden>
+      <h1>Admin login</h1>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary">Log in</button>
+    </form>
+    <div id="dashboard" hidden>
+      <div class="row"><h1>Dashboard</h1><span><button class="btn small" id="refresh">Refresh</button> <button class="btn small" id="logout">Log out</button></span></div>
+      <div id="totals" class="totals"></div>
+      <div class="charts">
+        <div class="panel"><h2>Messages, last 14 days (UTC)</h2><div class="chartbox"><canvas id="daily"></canvas></div></div>
+        <div class="panel"><h2>Message types</h2><div class="chartbox"><canvas id="kinds"></canvas></div></div>
+      </div>
+      <div class="panel scroll"><h2>Rooms</h2>
+        <table><thead><tr><th>Name</th><th>Online</th><th>Messages</th><th>Capacity</th><th>Actions</th></tr></thead><tbody id="rooms"></tbody></table>
+      </div>
+    </div>
+    <p id="status" class="status" role="alert"></p>
+  </main>
+  <script src="/vendor/chart.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
